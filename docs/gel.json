@@ -7,7 +7,10 @@
     "five-second-test": "block",
     "secret-scan": "block",
     "done-without-green": "block",
-    "product-brief": "report"
+    "product-brief": "report",
+    "worker-site-hygiene": "report",
+    "package-metadata": "report",
+    "wrangler-observability": "report"
   },
   "north_star": {
     "metric": "search a common word across 5,000 saved sessions",
