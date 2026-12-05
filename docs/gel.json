@@ -16,7 +16,8 @@
     "env-example-parity": "report",
     "seo-meta": "report",
     "site-files": "report",
-    "legal-pages": "report"
+    "legal-pages": "report",
+    "crawl-trap": "report"
   },
   "north_star": {
     "metric": "search a common word across 5,000 saved sessions",
