@@ -1,13 +1,13 @@
 {
- "value": 1,
- "baseline": 32.7,
+ "value": 0.8,
+ "baseline": 33.2,
  "baselineTool": "ripgrep",
- "grepMs": 46.3,
+ "grepMs": 39.5,
  "unit": "ms",
- "measuredAt": "2026-11-30T17:17:51.837Z",
+ "measuredAt": "2026-12-07T17:14:05.626Z",
  "sessions": 5000,
  "os": "linux x64",
  "cores": 4,
- "run": "https://github.com/flisk-sh/brain/actions/runs/46469485601",
- "commit": "a2a59f1f185511fadff394ba484fd851e86e1a34"
+ "run": "https://github.com/flisk-sh/brain/actions/runs/47876165699",
+ "commit": "41bd87257247d3aa9926233cda429131c5d9a3ec"
 }
