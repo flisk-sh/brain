@@ -1,5 +1,5 @@
 // Brain benchmark. Everything here is measured on this machine, on generated sessions (no real history is read).
-// Run: node bench/bench.mjs      Output: bench/results.json (also copied to landing/bench.json)
+// Run: node docs/bench/bench.mjs      Output: docs/bench/results.json (also copied to landing/bench.json)
 import { mkdirSync, writeFileSync, rmSync, statSync, copyFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir, cpus, platform, arch, totalmem } from "node:os";
@@ -10,9 +10,9 @@ const WORK = join(tmpdir(), "brain-bench-" + process.pid);
 rmSync(WORK, { recursive: true, force: true }); mkdirSync(WORK, { recursive: true });
 process.env.BRAIN_CLAUDE_DIR = join(WORK, "projects");
 process.env.BRAIN_CACHE = join(WORK, "index.json");
-const { listFiles, parseSession, search } = await import("../lib/claude-code.mjs");
-const { loadIndex } = await import("../lib/index.mjs");
-const { redact, tidyPaths } = await import("../lib/redact.mjs");
+const { listFiles, parseSession, search } = await import("../../lib/claude-code.mjs");
+const { loadIndex } = await import("../../lib/index.mjs");
+const { redact, tidyPaths } = await import("../../lib/redact.mjs");
 
 const now = () => performance.now();
 const median = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
@@ -97,8 +97,8 @@ out.redaction = { planted: planted.length, hidden, detail, textKB: r1(big.length
 const tp = await time(() => tidyPaths("edit /Users/jane/proj/src/a.js and /etc/hosts and /Users/jane/proj/b.js", "/Users/jane/proj"), 50);
 out.share = { limitMB: 5, tidyPathsMicros: Math.round(tp * 1000), tidyExample: tidyPaths("edit /Users/jane/proj/src/a.js and /etc/hosts", "/Users/jane/proj") };
 
-writeFileSync(join(new URL("..", import.meta.url).pathname, "bench", "results.json"), JSON.stringify(out, null, 2));
-copyFileSync(join(new URL("..", import.meta.url).pathname, "bench", "results.json"), join(new URL("..", import.meta.url).pathname, "landing", "bench.json"));
+writeFileSync(join(new URL("../..", import.meta.url).pathname, "docs", "bench", "results.json"), JSON.stringify(out, null, 2));
+copyFileSync(join(new URL("../..", import.meta.url).pathname, "docs", "bench", "results.json"), join(new URL("../..", import.meta.url).pathname, "landing", "bench.json"));
 rmSync(WORK, { recursive: true, force: true });
 console.log(JSON.stringify(out, null, 1).slice(0, 6000));
 
@@ -108,5 +108,5 @@ const big5 = out.corpus.at(-1);
 // a different machine (and GNU grep, BSD grep and rg differ by several times). No rg means no measurement: exit 2.
 if (big5.rgCommonMs == null) { console.error("north star: ripgrep (rg) is not installed, so there is nothing fair to compare with. Install it and run again."); process.exit(2); }
 const ns = { value: big5.searchCommonMs, baseline: big5.rgCommonMs, baselineTool: "ripgrep", grepMs: big5.grepCommonMs, unit: "ms", measuredAt: new Date().toISOString(), sessions: big5.sessions, os: platform() + " " + arch(), cores: cpus().length };
-writeFileSync(join(new URL("..", import.meta.url).pathname, "docs", "north-star", "result.json"), JSON.stringify(ns, null, 2) + "\n");
+writeFileSync(join(new URL("../..", import.meta.url).pathname, "docs", "north-star", "result.json"), JSON.stringify(ns, null, 2) + "\n");
 console.log(JSON.stringify(ns)); // last line: `gel north-star --measure` parses it

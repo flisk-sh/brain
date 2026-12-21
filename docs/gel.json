@@ -48,8 +48,8 @@
       "better": "lower"
     },
     "result": "docs/north-star/result.json",
-    "evidence": "bench/bench.mjs",
-    "measure": "node bench/bench.mjs",
+    "evidence": "docs/bench/bench.mjs",
+    "measure": "node docs/bench/bench.mjs",
     "max_age_days": 30
   },
   "five_second": {
