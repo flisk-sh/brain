@@ -41,7 +41,8 @@
     "vite-client-types": "report",
     "endowment": "report",
     "workflow-pipe-to-shell": "report",
-    "shared-files": "report"
+    "shared-files": "report",
+    "third-party-hosts": "report"
   },
   "north_star": {
     "metric": "search a common word across 5,000 saved sessions",
