@@ -68,5 +68,13 @@
   },
   "reasons": {
     "product-brief": "no product brief with measured what/who/why/how/where/when numbers exists yet; not inventing one"
+  },
+  "third_party_hosts": {
+    "allow": [
+      {
+        "host": "fonts.googleapis.com",
+        "reason": "app/index.html is the local viewer that bin/brain.mjs serves on the reader's own computer; it is not deployed to brain.flisk.si"
+      }
+    ]
   }
 }
