@@ -17,6 +17,7 @@ GEL found no cookie names in the code it can read. This does not mean no cookie 
 The code calls or loads these hosts:
 
 - traces.flisk.si
+- Fonts: the typeface, Flisk Sans, loads from GitHub (raw.githubusercontent.com, with its stylesheet from flisk.si), so GitHub receives your IP address.
 
 ## Signing in
 
