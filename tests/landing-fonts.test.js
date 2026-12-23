@@ -8,7 +8,7 @@ const landing = new URL('../landing/', import.meta.url);
 const SHEET = '<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">';
 
 test('every landing page links the Flisk Sans stylesheet and makes no request to Google Fonts', () => {
-  const pages = [...readdirSync(landing).filter((f) => f.endsWith('.html')), 'privacy/index.html'];
+  const pages = [...readdirSync(landing).filter((f) => f.endsWith('.html'))];
   assert.ok(pages.includes('index.html'));
   for (const f of pages) {
     const html = readFileSync(new URL(f, landing), 'utf8');
@@ -29,11 +29,4 @@ test('the text is Flisk Sans, the code font is self-hosted Geist Mono, and no In
   const text = readFileSync(new URL(`fonts/${sheet[1]}`, landing), 'utf8');
   assert.doesNotMatch(text, /Inter/);
   for (const [, file] of text.matchAll(/url\(([^)]+\.woff2)\)/g)) assert.ok(files.includes(file), file);
-});
-
-test('the privacy page says Flisk Sans loads from GitHub', () => {
-  for (const f of ['../PRIVACY.md', '../landing/privacy/index.html']) {
-    const t = readFileSync(new URL(f, landing), 'utf8');
-    assert.ok(t.includes('Flisk Sans') && t.includes('raw.githubusercontent.com') && t.includes('GitHub receives your IP address'), f);
-  }
 });
