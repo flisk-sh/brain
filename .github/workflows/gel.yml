@@ -15,6 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
-      - uses: flisk-sh/gel@b9f2219e26c8a195aac8e6f168391427ef800209 # v1.44.0 (+b9f2219)
+      - uses: flisk-sh/gel@60b77600387b060e15e3e75bb28a0f97d658c7ea # v1.46.0 (+60b7760)
       - name: Run privacy filter tests
         run: node --test
