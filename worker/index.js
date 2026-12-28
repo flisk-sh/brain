@@ -1,4 +1,5 @@
 import { redact } from "../lib/redact.mjs";
+import { notFoundPage } from "./not-found.js";
 
 const MAX = 5 * 1024 * 1024; // bytes per shared session
 const ALPHA = "abcdefghjkmnpqrstuvwxyz23456789";
@@ -67,6 +68,7 @@ async function handle(req, env, ctx) {
       const r = await env.ASSETS.fetch(new URL("/shared.html", u));
       return new Response(r.body, { headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex", "referrer-policy": "no-referrer" } });
     }
+    if ((req.method === "GET" || req.method === "HEAD") && !p.startsWith("/api/")) return notFoundPage(req.method);
     return new Response("Not found", { status: 404 });
   }
 }
